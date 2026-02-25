@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Создание темы - {{ category.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'forum:home' %}">Главная</a></li>
+        <li class="breadcrumb-item"><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+        <li class="breadcrumb-item active">Создание темы</li>
+    </ol>
+</nav>
+
+<h1>Создание новой темы в {{ category.name }}</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Создать тему</button>
+            <a href="{{ category.get_absolute_url }}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Главная - Форум{% endblock %}
+{% block content %}
+<h1>Разделы форума</h1>
+<div class="list-group">
+    {% for category in categories %}
+        <a href="{{ category.get_absolute_url }}" class="list-group-item list-group-item-action">
+            <h5>{{ category.name }}</h5>
+            <p class="mb-1">{{ category.description }}</p>
+            <small>Подкатегорий: {{ category.children.count }}</small>
+        </a>
+    {% empty %}
+        <p>Нет созданных разделов</p>
+    {% endfor %}
+</div>
+{% endblock %}
